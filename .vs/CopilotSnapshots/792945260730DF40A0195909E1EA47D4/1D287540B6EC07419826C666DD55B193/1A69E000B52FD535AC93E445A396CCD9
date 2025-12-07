@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace ATZCRM
+{
+    public partial class SanPhamCard : UserControl
+    {
+        public SanPhamCard()
+        {
+            InitializeComponent();
+            // Xóa dòng đặt nền trắng, để mặc định như cũ
+        }
+
+        public string ProductName
+        {
+            get => labelProductName.Text;
+            set => labelProductName.Text = value;
+        }
+
+        public string Description
+        {
+            get => labelDescription.Text;
+            set => labelDescription.Text = value;
+        }
+
+        public Image ProductImage
+        {
+            get => pictureBoxImage.Image;
+            set => pictureBoxImage.Image = value;
+        }
+    }
+}

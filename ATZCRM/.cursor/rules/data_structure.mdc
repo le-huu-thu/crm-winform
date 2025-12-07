@@ -1,0 +1,162 @@
+---
+alwaysApply: true
+---
+
+# Database Schema - ATZCRM WinForms Application
+
+## Technology Stack
+- **Framework**: Windows Forms (WinForms) C#
+- **Database**: MySQL (Database name: `atzcrm_winform`)
+- **Database Library**: MySql.Data.MySqlClient
+- **Connection Management**: Static class `ConnectDatabase` with global `Connection` property
+
+## Database Connection Pattern
+Always use the static `ConnectDatabase` class for database operations:
+```csharp
+// Check and open connection before queries
+if (!ConnectDatabase.OpenConnection()) return;
+
+// Use ConnectDatabase.Connection for all queries
+using (MySqlCommand cmd = new MySqlCommand(query, ConnectDatabase.Connection))
+{
+    // ... execute queries
+}
+```
+
+## Database Tables Structure
+
+### Table: `san_pham` (Products)
+Primary table for product information.
+- `id` (int, Primary Key, Auto Increment)
+- `ma_san_pham` (string/varchar, unique) - Product code (unique identifier)
+- `ten_san_pham` (string/varchar) - Product name
+- `image_url` (string/varchar, nullable) - Image URL path (relative to Application.StartupPath)
+- `mo_ta` (string/text, nullable) - Description
+- `ngay_tao` (DateTime, nullable) - Creation date (default: CURRENT_TIMESTAMP)
+- `ngay_cap_nhat` (DateTime, nullable) - Last update date (auto-updated on UPDATE)
+
+### Table: `chi_tiet_san_pham` (Product Details)
+Details for products with size, color, price, and inventory. One record per product-size-color combination.
+- `id` (int, Primary Key, Auto Increment)
+- `san_pham_id` (int, Foreign Key → `sanpham.id`, NOT NULL, ON DELETE CASCADE)
+- `kich_co_id` (int, Foreign Key → `kich_co.id`, NOT NULL, ON DELETE RESTRICT)
+- `mau_sac_id` (int, Foreign Key → `mau_sac.id`, NOT NULL, ON DELETE RESTRICT)
+- `gia_tien` (decimal, default: 0) - Price
+- `so_luong` (int, default: 0) - Stock quantity
+- **Unique Constraint**: (product_id, kich_co_id, mau_sac_id) - Ensures no duplicate variants
+
+**Note**: Use DISTINCT queries when loading colors/sizes for a product to avoid duplicates.
+
+### Table: `kich_co` (Sizes)
+Product size options.
+- `id` (int, Primary Key, Auto Increment)
+- `kich_co` (string/varchar, unique) - Size value (e.g., "S", "M", "L", "XL")
+
+### Table: `mau_sac` (Colors)
+Product color options.
+- `id` (int, Primary Key, Auto Increment)
+- `ten_mau` (string/varchar) - Color name
+- `ma_mau` (string/varchar) - Hex color code (e.g., "#FF0000")
+
+### Table: `danh_muc` (Invoice)
+User accounts for authentication.
+- `id` (int, Primary Key, Auto Increment)
+- `ten_danh_muc` (string/varchar, unique) - Tên danh mục
+
+### Table: `khach_hang` (Customers)
+Customer information.
+- `id` (int, Primary Key, Auto Increment)
+- `ma_khach_hang` (string/varchar, unique) - Customer code (unique identifier)
+- `ho_ten` (string/varchar) - Customer name
+- `so_dien_thoai` (string/varchar, nullable) - Phone number
+- `email` (string/varchar(320), nullable) - Email address (RFC 5321 max length: 320 chars)
+- `gioi_tinh` (string/varchar) - Giới tính
+- `ngay_sinh` (string/varchar) - Ngày sinh
+- `dia_chi` (string/varchar, nullable) - Address
+- `trang_thai` (string/varchar, nullable) - Status
+- `ngay_tao` (DateTime, nullable) - Creation date (default: CURRENT_TIMESTAMP)
+- `ngay_cap_nhat` (DateTime, nullable) - Update date (default: CURRENT_TIMESTAMP)
+- `diem_tich_luy` (Int) - Lưu số điểm tích lũy của khách hàng
+
+### Table: `nhan_vien` (Employees)
+Employee information linked to user accounts.
+- `id` (int, Primary Key, Auto Increment)
+- `user_id` (int, Foreign Key → `users.id`, NOT NULL) - Reference to users table
+- `ho_ten` (string/varchar) - Employee name
+- `ma_nhan_vien` (string/varchar, unique) - Employee code (e.g., "NV0001")
+- `dia_chi` (string/varchar) - Địa chỉ của nhân viên
+- `so_dien_thoai` (string/varchar) - Số điện thoại khách hàng
+- `ngay_tao` (DateTime, nullable) - Creation date (default: CURRENT_TIMESTAMP)
+- `ngay_cap_nhat` (DateTime, nullable) - Update date (default: CURRENT_TIMESTAMP)
+- `ngan_hang` (string/varchar) - Ngân hàng của nhân viên
+- `so_tai_khoan` (string/varchar) - Số tài khoản ngân hàng
+- `doanh_thu` (Decimal) - Doanh thu của nhân viên
+
+
+### Table: `users` (Users)
+User accounts for authentication.
+- `id` (int, Primary Key, Auto Increment)
+- `username` (string/varchar, unique) - Username
+- `password` (string/varchar) - SHA256 hashed password (64 characters hex string)
+- `email` (string/varchar(320), unique) - Email address (RFC 5321 max length: 320 chars)
+- `is_admin` (tinyint(1), default: 0) - Admin flag (0 = user, 1 = admin)
+- `ngay_tao` (DateTime, nullable) - Creation date (default: CURRENT_TIMESTAMP)
+- `ngay_cap_nhat` (DateTime, nullable) - Update date (default: CURRENT_TIMESTAMP)
+
+### Table: `hoa_don` (Invoice)
+User accounts for authentication.
+- `id` (int, Primary Key, Auto Increment)
+- `khach_hang_id` (int) - Khách hàng
+- `nhan_vien_id` (int) - Nhân viên
+- `ma_hoa_don` (string/varchar(320), unique) - Mẫ hóa đơn
+- `trang_thai` (string/varchar) - Trạng thái hóa đơn
+- `ngay_tao` (DateTime, nullable) - Creation date (default: CURRENT_TIMESTAMP)
+- `ngay_cap_nhat` (DateTime, nullable) - Update date (default: CURRENT_TIMESTAMP)
+- `tong_tien` (Decimal) - Tổng tiền hóa đơn
+- `ghi_chu` (string/varchar) - Ghi chú
+
+### Table: `chi_tiet_hoa_don` (Invoice)
+User accounts for authentication.
+- `id` (int, Primary Key, Auto Increment)
+- `hoa_don_id` (int) - Hóa đơn
+- `san_pham_id` (int) - Sản phẩm
+- `so_luong` (string/varchar(320), unique) - Mẫ hóa đơn
+- `thanh_tien` (Decimal) - Thành tiền của sản phẩm + số lượng
+- `gia_tien_tai_thoi_diem_do` (Decimal) - Giá tiền của sản phẩm lúc tạo hóa đơn
+
+
+
+## Coding Conventions
+
+### Database Operations
+- **Always use parameterized queries** to prevent SQL injection
+- **Always check connection state** before executing queries: `ConnectDatabase.OpenConnection()` or `ConnectDatabase.Connection.State == ConnectionState.Open`
+- **Use `using` statements** for `MySqlCommand`, `MySqlDataReader`, and `MySqlDataAdapter` to ensure proper disposal
+- **Handle NULL values** properly using `IsDBNull()` checks before reading data
+- **Use transactions** for multi-step operations (INSERT/UPDATE/DELETE)
+
+### Naming Conventions
+- **Database tables/columns**: Use snake_case (Vietnamese names allowed)
+- **C# Classes**: Use PascalCase (e.g., `SanPhamChiTiet`, `ConnectDatabase`)
+- **C# Properties**: Use PascalCase (e.g., `ProductId`, `MaSanPham`)
+- **C# Local variables**: Use camelCase (e.g., `productId`, `maSanPham`)
+- **C# Private fields**: Use camelCase with underscore prefix (e.g., `_productId`, `_maSanPham`)
+
+### Query Patterns
+- Use `LEFT JOIN` when you want to include records even if related data doesn't exist
+- Use `INNER JOIN` when you only want records with matching related data
+- Use `DISTINCT` when loading dropdown/combobox data to avoid duplicates
+- Use `COALESCE()` or `MIN()` for aggregating prices when multiple variants exist
+- Always use `LIMIT 1` when expecting a single record
+
+### Error Handling
+- Always wrap database operations in try-catch blocks
+- Show user-friendly error messages using `MessageBox.Show()`
+- Log technical details for debugging
+- Handle connection failures gracefully
+
+### Image Handling
+- Store image paths relative to `Application.StartupPath`
+- Use `FileStream` with proper disposal to prevent file locks when loading images
+- Check `File.Exists()` before loading images
+- Use `PictureBoxSizeMode.Zoom` for proper image display

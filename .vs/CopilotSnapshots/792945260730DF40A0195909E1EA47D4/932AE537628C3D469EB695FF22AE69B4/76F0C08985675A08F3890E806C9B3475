@@ -1,0 +1,72 @@
+﻿namespace ATZCRM
+{
+    partial class SanPhamViews
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            panelSanPhamCard = new Panel();
+            SuspendLayout();
+            // 
+            // panelSanPhamCard
+            // 
+            panelSanPhamCard.AutoScroll = true;
+            panelSanPhamCard.Location = new Point(10, 10);
+            panelSanPhamCard.Name = "panelSanPhamCard";
+            panelSanPhamCard.Size = new Size(780, 430);
+            panelSanPhamCard.TabIndex = 0;
+            // 
+            // SanPhamViews
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ControlLight;
+            ClientSize = new Size(800, 450);
+            Controls.Add(panelSanPhamCard);
+            FormBorderStyle = FormBorderStyle.None;
+            Name = "SanPhamViews";
+            Text = "SanPhamViews";
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Panel panelSanPhamCard;
+
+        private void LoadSanPhamCard()
+        {
+            // Tạo instance của SanPhamCard
+            SanPhamCard sanPhamCard = new SanPhamCard();
+
+            // Đặt Dock cho vừa panel (nếu muốn)
+            sanPhamCard.Dock = DockStyle.Fill;
+
+            // Thêm vào panelSanPhamCard
+            panelSanPhamCard.Controls.Clear(); // Xóa control cũ nếu cần
+            panelSanPhamCard.Controls.Add(sanPhamCard);
+        }
+    }
+}

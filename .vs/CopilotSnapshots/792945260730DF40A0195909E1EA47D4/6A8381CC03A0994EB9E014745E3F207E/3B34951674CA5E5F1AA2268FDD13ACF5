@@ -1,0 +1,163 @@
+﻿using System;
+using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+
+namespace ATZCRM
+{
+    public partial class KhachHangInfo : UserControl
+    {
+        private bool isEditMode = false;
+        private string currentMaKH = "";
+
+        public KhachHangInfo()
+        {
+            InitializeComponent();
+            // Đảm bảo gán sự kiện nếu Designer không tự gán
+            btnEdit.Click += BtnEdit_Click;
+            btnDelete.Click += BtnDelete_Click;
+        }
+
+        // Hiển thị thông tin khách hàng
+        public void SetDetails(string hoTen, string soDienThoai, string email, string diaChi, string maKhachHang)
+        {
+            labelHoTen.Text = hoTen;
+            labelSoDienThoai.Text = soDienThoai;
+            labelEmail.Text = email;
+            labelDiaChi.Text = diaChi;
+            labelMaKH.Text = maKhachHang;
+            currentMaKH = maKhachHang;
+            SetEditMode(false);
+        }
+
+        // Chuyển sang chế độ chỉnh sửa
+        private void SetEditMode(bool edit)
+        {
+            isEditMode = edit;
+            labelHoTen.Visible = !edit;
+            labelSoDienThoai.Visible = !edit;
+            labelEmail.Visible = !edit;
+            labelDiaChi.Visible = !edit;
+            txtHoTen.Visible = edit;
+            txtSoDienThoai.Visible = edit;
+            txtEmail.Visible = edit;
+            txtDiaChi.Visible = edit;
+            btnEdit.Text = edit ? "Lưu" : "Chỉnh sửa";
+            btnDelete.Enabled = !edit;
+            if (edit)
+            {
+                txtHoTen.Text = labelHoTen.Text;
+                txtSoDienThoai.Text = labelSoDienThoai.Text;
+                txtEmail.Text = labelEmail.Text;
+                txtDiaChi.Text = labelDiaChi.Text;
+            }
+        }
+
+        private void BtnEdit_Click(object sender, EventArgs e)
+        {
+            if (!isEditMode)
+            {
+                SetEditMode(true);
+            }
+            else
+            {
+                // Lưu chỉnh sửa
+                if (string.IsNullOrWhiteSpace(txtHoTen.Text))
+                {
+                    MessageBox.Show("Tên khách hàng không được để trống.");
+                    return;
+                }
+                try
+                {
+                    if (ConnectDatabase.Connection.State != System.Data.ConnectionState.Open)
+                        ConnectDatabase.Connection.Open();
+                    string sql = "UPDATE KhachHang SET ten_khach_hang=@ten, so_dien_thoai=@sdt, email=@em, dia_chi=@dc WHERE ma_khach_hang=@ma";
+                    using (var cmd = new MySqlCommand(sql, ConnectDatabase.Connection))
+                    {
+                        cmd.Parameters.AddWithValue("@ten", txtHoTen.Text.Trim());
+                        cmd.Parameters.AddWithValue("@sdt", txtSoDienThoai.Text.Trim());
+                        cmd.Parameters.AddWithValue("@em", txtEmail.Text.Trim());
+                        cmd.Parameters.AddWithValue("@dc", txtDiaChi.Text.Trim());
+                        cmd.Parameters.AddWithValue("@ma", currentMaKH);
+                        cmd.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("Cập nhật thông tin thành công.");
+                    SetDetails(txtHoTen.Text, txtSoDienThoai.Text, txtEmail.Text, txtDiaChi.Text, currentMaKH);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi cập nhật: " + ex.Message);
+                }
+            }
+        }
+
+        private void BtnDelete_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(currentMaKH))
+            {
+                MessageBox.Show("Không xác định được khách hàng để xóa.");
+                return;
+            }
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa khách hàng này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                try
+                {
+                    if (ConnectDatabase.Connection.State != System.Data.ConnectionState.Open)
+                        ConnectDatabase.Connection.Open();
+                    string sql = "DELETE FROM KhachHang WHERE ma_khach_hang=@ma";
+                    using (var cmd = new MySqlCommand(sql, ConnectDatabase.Connection))
+                    {
+                        cmd.Parameters.AddWithValue("@ma", currentMaKH);
+                        cmd.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("Đã xóa khách hàng.");
+                    // Xóa control khỏi panel cha
+                    if (this.Parent != null)
+                        this.Parent.Controls.Remove(this);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xóa: " + ex.Message);
+                }
+            }
+        }
+
+        // Load dữ liệu từ DB (giữ nguyên hàm này)
+        public void LoadById(string maKhachHang)
+        {
+            try
+            {
+                if (ConnectDatabase.Connection.State != System.Data.ConnectionState.Open)
+                {
+                    ConnectDatabase.Connection.Open();
+                }
+                string query = "SELECT ten_khach_hang, so_dien_thoai, email, dia_chi, ma_khach_hang FROM KhachHang WHERE ma_khach_hang = @ma LIMIT 1";
+                using (MySqlCommand cmd = new MySqlCommand(query, ConnectDatabase.Connection))
+                {
+                    cmd.Parameters.AddWithValue("@ma", maKhachHang);
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string ten = reader["ten_khach_hang"]?.ToString();
+                            string sdt = reader["so_dien_thoai"]?.ToString();
+                            string email = reader["email"]?.ToString();
+                            string diachi = reader["dia_chi"]?.ToString();
+                            string ma = reader["ma_khach_hang"]?.ToString();
+                            SetDetails(ten, sdt, email, diachi, ma);
+                        }
+                        else
+                        {
+                            SetDetails("(Không tìm thấy)", null, null, null, maKhachHang);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SetDetails("Lỗi khi tải dữ liệu", null, null, ex.Message, maKhachHang);
+            }
+        }
+    }
+}

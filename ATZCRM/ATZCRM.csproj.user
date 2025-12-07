@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="ChonSanPhamHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DangKy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="HoaDonCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="HoaDonChiTiet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="HoaDonViews.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="KhachHangCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="KhachHangChiTiet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="KhachHangInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="KhachHangViews.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SanPhamCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="SanPhamChiTiet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SanPhamViews.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ThemHoaDon.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ThemSanPham.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="TrangChuViews.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

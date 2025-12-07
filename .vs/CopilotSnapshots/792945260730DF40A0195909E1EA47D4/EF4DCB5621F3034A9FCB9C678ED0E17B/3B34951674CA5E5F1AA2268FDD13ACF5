@@ -1,0 +1,88 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+
+namespace ATZCRM
+{
+    public partial class KhachHangInfo : UserControl
+    {
+        public KhachHangInfo()
+        {
+            InitializeComponent();
+        }
+
+        // Set details directly (useful for unit testing or if caller already has data)
+        public void SetDetails(string hoTen, string soDienThoai, string email, string diaChi, string maKhachHang)
+        {
+            if (InvokeRequired)
+            {
+                Invoke(new Action(() => SetDetails(hoTen, soDienThoai, email, diaChi, maKhachHang)));
+                return;
+            }
+
+            labelHoTen.Text = string.IsNullOrWhiteSpace(hoTen) ? "(Chưa có tên)" : hoTen;
+            labelSoDienThoai.Text = string.IsNullOrWhiteSpace(soDienThoai) ? "(Chưa có)" : soDienThoai;
+            labelEmail.Text = string.IsNullOrWhiteSpace(email) ? "(Chưa có)" : email;
+            labelDiaChi.Text = string.IsNullOrWhiteSpace(diaChi) ? "(Chưa có)" : diaChi;
+            labelMaKH.Text = string.IsNullOrWhiteSpace(maKhachHang) ? "(Không xác định)" : maKhachHang;
+        }
+
+        // Load data from database using ma_khach_hang
+        public void LoadById(string maKhachHang)
+        {
+            if (string.IsNullOrWhiteSpace(maKhachHang))
+            {
+                SetDetails(null, null, null, null, null);
+                return;
+            }
+
+            try
+            {
+                // Ensure connection is available
+                if (ConnectDatabase.Connection == null)
+                {
+                    SetDetails("Không thể kết nối CSDL", null, null, null, maKhachHang);
+                    return;
+                }
+
+                if (ConnectDatabase.Connection.State != ConnectionState.Open)
+                {
+                    ConnectDatabase.Connection.Open();
+                }
+
+                string query = "SELECT ten_khach_hang, so_dien_thoai, email, dia_chi, ma_khach_hang FROM KhachHang WHERE ma_khach_hang = @ma LIMIT 1";
+                using (MySqlCommand cmd = new MySqlCommand(query, ConnectDatabase.Connection))
+                {
+                    cmd.Parameters.AddWithValue("@ma", maKhachHang);
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string ten = reader["ten_khach_hang"]?.ToString();
+                            string sdt = reader["so_dien_thoai"]?.ToString();
+                            string email = reader["email"]?.ToString();
+                            string diachi = reader["dia_chi"]?.ToString();
+                            string ma = reader["ma_khach_hang"]?.ToString();
+
+                            SetDetails(ten, sdt, email, diachi, ma);
+                        }
+                        else
+                        {
+                            SetDetails("(Không tìm thấy)", null, null, null, maKhachHang);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // In case of error, show a concise message inside control
+                SetDetails("Lỗi khi tải dữ liệu", null, null, ex.Message, maKhachHang);
+            }
+        }
+    }
+}

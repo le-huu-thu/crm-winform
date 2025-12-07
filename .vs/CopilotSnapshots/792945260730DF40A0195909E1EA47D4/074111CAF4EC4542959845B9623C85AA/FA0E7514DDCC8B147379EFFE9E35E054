@@ -1,0 +1,136 @@
+﻿using System;
+using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient; // Cần thiết cho MySQL
+
+namespace ATZCRM
+{
+    public partial class KhachHangViews : Form
+    {
+        // Biến để theo dõi KhachHangCard hiện đang được chọn
+        private KhachHangCard _selectedCard = null;
+
+        // Thêm biến tham chiếu tới control hiển thị thông tin
+        private KhachHangInfo _khachHangInfoControl;
+
+        public KhachHangViews()
+        {
+            InitializeComponent();
+            // Khởi tạo và tải dữ liệu ngay khi Form được tạo
+            InitializeDetailPanel();
+            LoadKhachHangData();
+        }
+
+        private void InitializeDetailPanel()
+        {
+            // Tạo control KhachHangInfo và thêm vào panel2 (clear trước nếu cần)
+            panel2.Controls.Clear();
+            _khachHangInfoControl = new KhachHangInfo();
+            _khachHangInfoControl.Dock = DockStyle.Fill;
+            panel2.Controls.Add(_khachHangInfoControl);
+        }
+
+        // ========================================================
+        // I. HÀM TẢI DỮ LIỆU VÀ TẠO CARDS
+        // ========================================================
+        private void LoadKhachHangData()
+        {
+            // Xóa tất cả các card cũ trước khi tải lại
+            flpKhachHangList.Controls.Clear();
+
+            // Kiểm tra kết nối CSDL (Giả định ConnectDatabase đã được định nghĩa)
+            if (ConnectDatabase.Connection.State != ConnectionState.Open)
+            {
+                MessageBox.Show("Không thể kết nối đến cơ sở dữ liệu. Vui lòng kiểm tra lại.", "Lỗi CSDL");
+                return;
+            }
+
+            // Truy vấn chỉ lấy các cột cần thiết cho Card
+            string query = "SELECT ma_khach_hang, ten_khach_hang, trang_thai FROM KhachHang ORDER BY ngay_tao DESC";
+
+            try
+            {
+                using (MySqlCommand cmd = new MySqlCommand(query, ConnectDatabase.Connection))
+                {
+                    MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+
+                    // Duyệt qua từng dòng dữ liệu và tạo Card
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        KhachHangCard card = new KhachHangCard();
+
+                        // Gán dữ liệu cho các thuộc tính tùy chỉnh của Card
+                        card.KhachHangName = row["ten_khach_hang"].ToString();
+                        card.KhachHangTrangThai = row["trang_thai"].ToString();
+                        card.MaKhachHang = row["ma_khach_hang"].ToString();
+
+                        card.Cursor = Cursors.Hand;
+
+                        // 1. Gán sự kiện Click cho Card
+                        card.Click += (sender, e) => Card_Click(card);
+
+                        // 2. Gán sự kiện cho các controls con để click vào bất cứ đâu đều hoạt động
+                        foreach (Control control in card.Controls)
+                        {
+                            control.Click += (sender, e) => Card_Click(card);
+                        }
+
+                        // Thêm Card vào FlowLayoutPanel
+                        flpKhachHangList.Controls.Add(card);
+                    }
+
+                    // Tự động chọn và hiển thị thông tin khách hàng đầu tiên nếu có
+                    if (flpKhachHangList.Controls.Count > 0)
+                    {
+                        var firstCard = flpKhachHangList.Controls[0] as KhachHangCard;
+                        if (firstCard != null)
+                        {
+                            Card_Click(firstCard);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải dữ liệu khách hàng: " + ex.Message, "Lỗi truy vấn");
+            }
+        }
+
+        // ========================================================
+        // II. XỬ LÝ SỰ KIỆN CLICK VÀO CARD (SELECT)
+        // ========================================================
+        private void Card_Click(KhachHangCard clickedCard)
+        {
+            // 1. Bỏ chọn card cũ (nếu có và không phải là card đang click)
+            if (_selectedCard != null && _selectedCard != clickedCard)
+            {
+                _selectedCard.SetSelected(false);
+            }
+
+            // 2. Chọn card mới
+            clickedCard.SetSelected(true);
+            _selectedCard = clickedCard;
+
+            // 3. Gọi hàm hiển thị chi tiết
+            HienThiChiTietKhachHang(clickedCard.MaKhachHang);
+        }
+
+        // ========================================================
+        // III. HÀM HIỂN THỊ CHI TIẾT
+        // ========================================================
+
+        private void HienThiChiTietKhachHang(string maKhachHang)
+        {
+            if (_khachHangInfoControl == null)
+            {
+                InitializeDetailPanel();
+            }
+
+            // Gọi method trên control để load trực tiếp từ DB
+            _khachHangInfoControl.LoadById(maKhachHang);
+        }
+    }
+}

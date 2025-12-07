@@ -1,0 +1,26 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace ATZCRM
+{
+    public partial class SanPhamCard : UserControl
+    {
+        public SanPhamCard()
+        {
+            InitializeComponent();
+            // Padding bên trong card
+            this.Padding = new Padding(12);
+            // Border đẹp
+            this.BorderStyle = BorderStyle.FixedSingle;
+            // Margin khi thêm vào FlowLayoutPanel
+            this.Margin = new Padding(10, 10, 10, 10);
+            // Nền trắng nhẹ
+            this.BackColor = Color.WhiteSmoke;
+        }
+    }
+}

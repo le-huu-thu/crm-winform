@@ -1,0 +1,103 @@
+﻿namespace ATZCRM
+{
+    partial class SanPhamViews
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            panelSanPhamCard = new Panel();
+            SuspendLayout();
+            // 
+            // panelSanPhamCard
+            // 
+            panelSanPhamCard.AutoScroll = true;
+            panelSanPhamCard.Location = new Point(10, 10);
+            panelSanPhamCard.Name = "panelSanPhamCard";
+            panelSanPhamCard.Size = new Size(780, 430);
+            panelSanPhamCard.TabIndex = 0;
+            // 
+            // SanPhamViews
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ControlLight;
+            ClientSize = new Size(800, 450);
+            Controls.Add(panelSanPhamCard);
+            FormBorderStyle = FormBorderStyle.None;
+            Name = "SanPhamViews";
+            Text = "SanPhamViews";
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Panel panelSanPhamCard;
+
+        private void LoadSanPhamCard()
+        {
+            panelSanPhamCard.Controls.Clear();
+            try
+            {
+                if (ConnectDatabase.Connection.State != System.Data.ConnectionState.Open)
+                {
+                    ConnectDatabase.Connection.Open();
+                }
+                string query = "SELECT id, ten_san_pham, image_url FROM sanpham";
+                using (var cmd = new MySql.Data.MySqlClient.MySqlCommand(query, ConnectDatabase.Connection))
+                {
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        int x = 10, y = 10, margin = 10;
+                        while (reader.Read())
+                        {
+                            var card = new SanPhamCard();
+                            // Gán dữ liệu cho các control
+                            card.Controls["labelProductName"].Text = reader["ten_san_pham"].ToString();
+                            card.Controls["labelDescription"].Text = "ID: " + reader["id"].ToString();
+                            string imageUrl = reader["image_url"].ToString();
+                            if (!string.IsNullOrEmpty(imageUrl))
+                            {
+                                try
+                                {
+                                    card.Controls["pictureBoxImage"].Image = Image.FromFile(imageUrl);
+                                }
+                                catch { /* Nếu lỗi ảnh thì bỏ qua */ }
+                            }
+                            // Đặt vị trí card (nếu không dùng Dock/FlowLayoutPanel)
+                            card.Location = new Point(x, y);
+                            y += card.Height + margin;
+                            panelSanPhamCard.Controls.Add(card);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải dữ liệu sản phẩm: " + ex.Message, "Lỗi truy vấn");
+            }
+        }
+    }
+}

@@ -1,0 +1,291 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\create_database_tables.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\create_database_tables.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\connectdatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\connectdatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\khachhangcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\khachhangcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\sanphamviews.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamviews.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\sanphamviews.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamviews.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\sanphamviews.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamviews.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\khachhangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\khachhangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\hoadoncard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\hoadoncard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\hoadonchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\hoadonchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\hoadoncard.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\hoadoncard.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\sanphamcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\sanphamcard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamcard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\khachhangcard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\khachhangcard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\sanphamchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|C:\\Users\\lehuu\\source\\repos\\ATZCRM\\atzcrm\\dangky.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\dangky.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\khachhangcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\khachhangcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\sanphamcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\sanphamcard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|c:\\users\\lehuu\\source\\repos\\atzcrm\\atzcrm\\create_database_tables.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{0AD2940F-5186-5E61-5156-B6F7CD359F3E}|ATZCRM\\ATZCRM.csproj|solutionrelative:atzcrm\\create_database_tables.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "create_database_tables.sql ",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\create_database_tables.sql",
+              "RelativeDocumentMoniker": "ATZCRM\\create_database_tables.sql",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\create_database_tables.sql",
+              "RelativeToolTip": "ATZCRM\\create_database_tables.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-06T04:42:25.321Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConnectDatabase.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\ConnectDatabase.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\ConnectDatabase.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\ConnectDatabase.cs",
+              "RelativeToolTip": "ATZCRM\\ConnectDatabase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T04:31:51.703Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SanPhamViews.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamViews.Designer.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamViews.Designer.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamViews.Designer.cs",
+              "RelativeToolTip": "ATZCRM\\SanPhamViews.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T10:40:10.747Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "KhachHangCard.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangCard.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\KhachHangCard.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangCard.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\KhachHangCard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T16:40:42.438Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "KhachHangCard.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangCard.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\KhachHangCard.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangCard.cs",
+              "RelativeToolTip": "ATZCRM\\KhachHangCard.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T20:07:13.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SanPhamViews.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamViews.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamViews.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamViews.cs",
+              "RelativeToolTip": "ATZCRM\\SanPhamViews.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T03:29:22.04Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SanPhamViews.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamViews.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamViews.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamViews.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\SanPhamViews.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T10:38:08.463Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "KhachHangChiTiet.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangChiTiet.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\KhachHangChiTiet.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangChiTiet.cs",
+              "RelativeToolTip": "ATZCRM\\KhachHangChiTiet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T20:00:47.482Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "HoaDonChiTiet.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\HoaDonChiTiet.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\HoaDonChiTiet.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\HoaDonChiTiet.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\HoaDonChiTiet.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T19:47:39.342Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "HoaDonCard.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\HoaDonCard.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\HoaDonCard.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\HoaDonCard.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\HoaDonCard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T19:56:39.417Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SanPhamCard.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamCard.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamCard.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamCard.cs",
+              "RelativeToolTip": "ATZCRM\\SanPhamCard.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T20:07:33.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HoaDonCard.resx",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\HoaDonCard.resx",
+              "RelativeDocumentMoniker": "ATZCRM\\HoaDonCard.resx",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\HoaDonCard.resx",
+              "RelativeToolTip": "ATZCRM\\HoaDonCard.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-12-03T19:47:37.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "KhachHangCard.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangCard.Designer.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\KhachHangCard.Designer.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\KhachHangCard.Designer.cs",
+              "RelativeToolTip": "ATZCRM\\KhachHangCard.Designer.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAYwDcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T17:14:40.668Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SanPhamCard.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamCard.Designer.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamCard.Designer.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamCard.Designer.cs",
+              "RelativeToolTip": "ATZCRM\\SanPhamCard.Designer.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAE8AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T17:13:22.153Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SanPhamCard.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamCard.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamCard.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamCard.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\SanPhamCard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T10:46:32.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SanPhamChiTiet.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamChiTiet.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\SanPhamChiTiet.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\SanPhamChiTiet.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\SanPhamChiTiet.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T10:39:25.586Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DangKy.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\DangKy.cs",
+              "RelativeDocumentMoniker": "ATZCRM\\DangKy.cs",
+              "ToolTip": "C:\\Users\\lehuu\\source\\repos\\ATZCRM\\ATZCRM\\DangKy.cs [Design]",
+              "RelativeToolTip": "ATZCRM\\DangKy.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T06:55:44.031Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
